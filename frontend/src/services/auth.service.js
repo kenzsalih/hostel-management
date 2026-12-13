@@ -18,6 +18,26 @@ export const createUserByRole = async (userData) => {
   return payload?.data || payload;
 };
 
+// List all users (warden only, safe fields without passwords)
+export const listUsers = async (role = '') => {
+  const query = role ? `?role=${encodeURIComponent(role)}` : '';
+  const payload = await api.get(`/auth/users${query}`);
+  const envelope = payload?.data || payload;
+  return envelope?.users || [];
+};
+
+// Request password setup/reset OTP by email
+export const requestPasswordOtp = async (email) => {
+  const payload = await api.post('/auth/forgot-password', { email });
+  return payload?.data || payload;
+};
+
+// Verify OTP and set/reset password
+export const resetPasswordWithOtp = async ({ email, otp, newPassword }) => {
+  const payload = await api.post('/auth/reset-password', { email, otp, newPassword });
+  return payload?.data || payload;
+};
+
 // Get current user
 export const getCurrentUser = async () => {
   const payload = await api.get('/auth/me');

@@ -283,13 +283,20 @@ h6 {
   white-space: nowrap;
 }
 
+.form-grid .form-group {
+  margin-bottom: 0;
+}
+
 .expense-submit-btn,
 .create-user-btn {
   justify-self: start;
+  align-self: end;
   width: auto;
-  min-width: 130px;
-  padding: 0.46rem 0.8rem;
-  font-size: 0.82rem;
+  min-width: 112px;
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  margin-bottom: 0;
 }
 
 .form-group {

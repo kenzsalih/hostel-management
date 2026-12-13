@@ -82,6 +82,10 @@ export const LoginForm = () => {
         </form>
 
         <p className="signup-link">
+          <Link to="/forgot-password">Forgot password? / Set password via OTP</Link>
+        </p>
+
+        <p className="signup-link">
           Need an account? <Link to="/access-request">Request through warden office</Link>
         </p>
       </div>

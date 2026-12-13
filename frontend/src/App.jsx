@@ -21,6 +21,7 @@ import ManageUsers from './pages/ManageUsers';
 import WardenExpenses from './pages/WardenExpenses';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 import AccountRequestPage from './pages/AccountRequestPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import NotFound from './pages/NotFound';
 
 import './styles/index.css';
@@ -72,6 +73,7 @@ function App() {
 
           {/* Public Routes */}
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/access-request" element={<AccountRequestPage />} />
           <Route path="/register" element={<Navigate to="/access-request" replace />} />
           <Route path="/unauthorized" element={<UnauthorizedPage />} />

@@ -12,6 +12,13 @@ const paginationValidator = [
   query('limit').optional().isInt({ min: 1, max: 100 }).withMessage('limit must be 1-100'),
 ];
 
+const passwordRule = (field) =>
+  body(field)
+    .isLength({ min: 6 })
+    .withMessage('Password must be at least 6 characters')
+    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/)
+    .withMessage('Password must include uppercase, lowercase, and a number');
+
 const createUserValidator = [
   body('name').trim().isLength({ min: 2, max: 80 }).withMessage('Name must be 2-80 characters'),
   body('username')
@@ -20,13 +27,24 @@ const createUserValidator = [
     .matches(/^[a-zA-Z0-9_]{3,20}$/)
     .withMessage('Username must be 3-20 characters with letters, numbers, or underscore'),
   body('password')
+    .optional({ values: 'falsy' })
     .isLength({ min: 6 })
     .withMessage('Password must be at least 6 characters')
     .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/)
     .withMessage('Password must include uppercase, lowercase, and a number'),
   body('role').isIn(roleValues).withMessage('Invalid role'),
-  body('email').optional({ values: 'falsy' }).trim().isEmail().withMessage('Invalid email').normalizeEmail(),
+  body('email').trim().notEmpty().withMessage('Email is required').isEmail().withMessage('Invalid email').normalizeEmail(),
   body('rollNumber').optional({ values: 'falsy' }).trim().isLength({ max: 30 }),
+];
+
+const forgotPasswordValidator = [
+  body('email').trim().notEmpty().withMessage('Email is required').isEmail().withMessage('Invalid email').normalizeEmail(),
+];
+
+const resetPasswordValidator = [
+  body('email').trim().notEmpty().withMessage('Email is required').isEmail().withMessage('Invalid email').normalizeEmail(),
+  body('otp').trim().matches(/^\d{6}$/).withMessage('OTP must be a 6-digit code'),
+  passwordRule('newPassword'),
 ];
 
 const loginValidator = [
@@ -76,6 +94,8 @@ const billListValidator = [
 
 module.exports = {
   createUserValidator,
+  forgotPasswordValidator,
+  resetPasswordValidator,
   loginValidator,
   idParamValidator,
   paginationValidator,
