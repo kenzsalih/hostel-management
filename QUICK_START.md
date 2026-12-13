@@ -41,30 +41,11 @@ MongoDB runs as a service (auto-starts).
 
 ---
 
-## 3️⃣ TESTING USER ACCOUNTS
+## 3️⃣ USER ACCOUNTS & PASSWORD SETUP
 
-### Test Student
-```
-Name: Test Student
-Username: student1
-Password: Pass@123
-Email: student@example.com
-Roll: 2024001
-```
+Public registration is disabled. Log in as a **Warden** and go to **Manage Users** (`/warden/users`) to view existing accounts or create new ones (email is required; password is optional and can be set by the user via email OTP).
 
-### Test Mess Secretary
-```
-Username: secretary1
-Password: Pass@123
-Email: secretary@example.com
-```
-
-### Test Warden
-```
-Username: warden1
-Password: Pass@123
-Email: warden@example.com
-```
+To set or reset a password via email OTP, click **Forgot password? / Set password via OTP** on the login page (`/forgot-password`). If SMTP is configured (e.g. Mailtrap in `backend/.env.development`), the 6-digit OTP is emailed; otherwise it is logged in the backend console during development.
 
 ---
 

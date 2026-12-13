@@ -64,46 +64,51 @@ hostel-mess-management/
 
 ---
 
-## API ENDPOINTS (All Working)
+## API ENDPOINTS
 
-### Authentication
+### Authentication (`/api/auth`)
 ```
-POST   /api/auth/register     - Register new user
-POST   /api/auth/login        - Login user
-GET    /api/auth/me           - Get current user (protected)
-```
-
-### Mess Cuts
-```
-POST   /api/messcuts          - Create mess cut (student)
-GET    /api/messcuts          - Get all mess cuts
-GET    /api/messcuts/:username - Get student's mess cuts
-PATCH  /api/messcuts/:id/approve   - Approve (mess_secretary)
-PATCH  /api/messcuts/:id/reject    - Reject (mess_secretary)
+POST   /api/auth/login            - Login user
+GET    /api/auth/me               - Get current user (protected)
+GET    /api/auth/users            - List users without passwords, optional ?role= (warden)
+POST   /api/auth/users            - Create user with required email & optional password/OTP (warden)
+POST   /api/auth/forgot-password  - Send 6-digit password OTP to email
+POST   /api/auth/reset-password   - Verify OTP and set new password
+POST   /api/auth/register         - Disabled (returns 403; accounts are created by warden)
 ```
 
-### Groceries
+### Mess Cuts (`/api/mess-cut`)
 ```
-POST   /api/groceries         - Add grocery (mess_secretary)
-GET    /api/groceries         - Get all groceries
-GET    /api/groceries/range   - Get by date range
-DELETE /api/groceries/:id     - Delete (mess_secretary)
-```
-
-### Announcements
-```
-POST   /api/announcements     - Create (staff roles)
-GET    /api/announcements     - Get all
-GET    /api/announcements/role/:role - Get by role
-DELETE /api/announcements/:id - Delete
+POST   /api/mess-cut/apply        - Apply for mess cut (student)
+GET    /api/mess-cut/my           - Get student's mess cuts (student)
+GET    /api/mess-cut/pending      - Get pending requests (mess_secretary)
+PATCH  /api/mess-cut/:id/approve  - Approve request (mess_secretary)
+PATCH  /api/mess-cut/:id/reject   - Reject request (mess_secretary)
 ```
 
-### Bills
+### Expenses (`/api/expenses`)
 ```
-POST   /api/bills             - Generate bills (warden)
-GET    /api/bills             - Get all bills (warden)
-GET    /api/bills/:username   - Get student's bills
-PATCH  /api/bills/:id/paid    - Mark as paid (student)
+POST   /api/expenses              - Add expense (mess_secretary)
+GET    /api/expenses/monthly      - Get monthly summary (?month=YYYY-MM) (mess_secretary, warden)
+GET    /api/expenses/all          - Get all expenses (warden)
+```
+
+### Billing (`/api/billing`)
+```
+POST   /api/billing/generate      - Generate monthly bills (warden)
+GET    /api/billing/my            - Get student's bills (student)
+PATCH  /api/billing/pay           - Mark bill as paid (student)
+```
+
+### Announcements (`/api/announcements`)
+```
+POST   /api/announcements         - Create announcement (mess_secretary, cook, warden)
+GET    /api/announcements         - Get all announcements (all authenticated roles)
+```
+
+### Cook (`/api/cook`)
+```
+GET    /api/cook/meal-count       - Get today's meal count (cook)
 ```
 
 ---
@@ -132,9 +137,9 @@ PATCH  /api/bills/:id/paid    - Mark as paid (student)
 
 ### 4. Warden
 - Monitor all expenses
-- Generate bills for students (auto-calculated)
-- View reports
-- Manage user accounts
+- Generate monthly bills for students
+- View existing users (filterable by role, without passwords) and create new user accounts (with required email and optional password / email OTP setup)
+- View and post announcements
 
 ---
 
@@ -206,37 +211,37 @@ PATCH  /api/bills/:id/paid    - Mark as paid (student)
 
 ---
 
-## NEXT STEPS: FEATURE IMPLEMENTATION
+## IMPLEMENTED FEATURES
 
-Once all features are needed, implement in this order:
-
-### Phase 1: Core Features (Priority)
-1. ✅ Authentication (Login/Register)
-2. ⏳ Mess Cut Management
-3. ⏳ Grocery Management
-4. ⏳ Bill Generation & Payment
-
-### Phase 2: Secondary Features
-5. Announcements System
-6. Expense Reports
-7. Meal Planning (Cook)
-
-### Phase 3: Enhancements
-8. Email notifications
-9. SMS alerts
-10. Mobile responsiveness
-11. Dashboard analytics
+- ✅ Role-based authentication & JWT protection (`student`, `mess_secretary`, `cook`, `warden`)
+- ✅ Warden user management (list users by role + create users with email & optional OTP setup)
+- ✅ Forgot password / set password via 6-digit email OTP (`nodemailer` + SMTP / Mailtrap)
+- ✅ Mess cut application & approval workflow
+- ✅ Monthly expense tracking & category breakdown
+- ✅ Automated monthly bill generation & student payment
+- ✅ Cook daily meal count calculation
+- ✅ Role-wide announcements
 
 ---
 
 ## ENVIRONMENT VARIABLES
 
-### Backend (.env)
-```
-MONGO_URI=mongodb://localhost:27017/hostel-mess
-JWT_SECRET=hostel_mess_jwt_secret_key_2026
+### Backend (`backend/.env.development` / `backend/.env`)
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/hostel-mess
+JWT_SECRET=change_this_dev_secret
+JWT_EXPIRES_IN=7d
+CORS_ORIGIN=http://localhost:3000
 PORT=5000
 NODE_ENV=development
+
+# Optional SMTP (for email OTPs; logs OTP to console in dev if omitted)
+# SMTP_HOST=sandbox.smtp.mailtrap.io
+# SMTP_PORT=2525
+# SMTP_SECURE=false
+# SMTP_USER=...
+# SMTP_PASS=...
+# SMTP_FROM="Wisdom Homes Hostel Mess <noreply@wisdomhomes.local>"
 ```
 
 ### Frontend (.env)
