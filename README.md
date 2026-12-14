@@ -1,6 +1,22 @@
-# Hostel Mess Management System - Complete Setup Guide
+# Hostel Mess Management System (Wisdom Homes)
 
-Both Backend and Frontend are running and ready for feature development.
+> **Demo / Test Project Notice:** This website is built for **testing and demonstration purposes only** with sample data — it is not intended for real-world or commercial deployment. Anyone visiting the repo can log in using the test accounts below.
+
+## LIVE DEMO & TEST CREDENTIALS
+
+- **Live Website:** https://hostel-management-iota-virid.vercel.app
+- **Backend API:** https://hostel-management-sf4z.onrender.com/api/health *(hosted on Render's free tier — the first request after inactivity may take ~30–50 seconds to wake up)*
+
+| Role | Name | Username | Password | Email | Roll No. |
+| --- | --- | --- | --- | --- | --- |
+| `warden` | Warden | `warden` | `Warden@123` | `warden@example.com` | - |
+| `mess_secretary` | MessS | `messs` | `Messs@123` | `messs@example.com` | - |
+| `cook` | Cook | `cook` | `Cook@123` | `cook@example.com` | - |
+| `student` | Kenz Salih | `kenz_salih` | `Kenz@123` | `kenz@example.com` | `2024001` |
+| `student` | Rahul Nair | `rahul` | `Student@123` | `rahul@example.com` | `2024002` |
+| `student` | Ananya Menon | `ananya` | `Student@123` | `ananya@example.com` | `2024003` |
+| `student` | Arjun Verma | `arjun` | `Student@123` | `arjun@example.com` | `2024004` |
+| `student` | Fathima Beevi | `fathima` | `Student@123` | `fathima@example.com` | `2024005` |
 
 ---
 
